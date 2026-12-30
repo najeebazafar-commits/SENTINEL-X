@@ -13,7 +13,15 @@ bash run.sh          # creates a venv, installs deps, runs the tests, starts the
 Open **http://localhost:8501** in your Windows browser.
 
 Manual way: `pip install -r requirements.txt && streamlit run app.py`
-Tests only: `python -m pytest -q` (8 tests)
+Tests only: `python -m pytest -q` (9 tests)
+
+## ▶️ Run it (Windows PowerShell)
+```powershell
+cd SENTINEL-X
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
+```
+Or double-click **run.bat**. If `python` is not recognised, use `py` instead. If port 8501 is busy, add `--server.port 8502`.
 
 > If `python3 -m venv` fails, run `sudo apt install python3-venv` first.
 
