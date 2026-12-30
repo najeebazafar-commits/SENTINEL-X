@@ -108,3 +108,17 @@ SENTINEL-X/
 
 ## 🔐 Safety & scope
 Everything runs on a **synthetic lab**. There are no real hosts, credentials or data, no internet scanning and no exploitation. Validation is simulated against lab ground truth using typed, read-only checks. Sandbox characterization is static, and the container lifecycle is simulated. In the full FYP, Nmap/Nuclei/Docker/Neo4j plug in behind the same interfaces.
+
+## 🙏 Credits
+Open-source libraries used (all under their own licences):
+- [Streamlit](https://streamlit.io): dashboard
+- [NetworkX](https://networkx.org): graph storage, Yen's k-shortest paths (`shortest_simple_paths`) and BFS
+- [scikit-learn](https://scikit-learn.org): ML pipelines, models, cross-validation and metrics
+- [pandas](https://pandas.pydata.org) and [NumPy](https://numpy.org): data handling
+- [Plotly](https://plotly.com/python/): charts
+- [pytest](https://pytest.org): automated tests
+
+Algorithms follow their original papers: A* (Hart, Nilsson and Raphael, 1968), Yen's k-shortest paths (Yen, 1971), greedy set cover (Chvátal, 1979), Random Forests (Breiman, 2001) and Gradient Boosting (Friedman, 2001). All other code was written by the author.
+
+**Author:** Najeeba (NUM-BSCS-2024-61), Namal University Mianwali, Artificial Intelligence course project.
+
