@@ -47,6 +47,20 @@ Or double-click **run.bat**. If `python` is not recognised, use `py` instead. If
 - **Integration:** the sidebar switch lets the whole platform (paths, A* planner, Live Attack, risk) run on ML-predicted probabilities instead of expert guesses.
 - **Key insight:** ML *prioritises*, validation *proves*. For example, ML rates print-01's SMBv1 bug as likely to work, but lab validation shows the step is unreachable.
 
+## 🔁 Reproducibility
+- **Fixed seeds:** the ML dataset uses `seed=42`, the train/test split and 5-fold CV use `random_state=42`, and the models use `random_state=0`, so every run gives the same numbers.
+- **Dataset:** no download is needed. `sentinelx/ml.py → make_dataset()` generates the 2,500 synthetic engagement records (12 features). To save a sample:
+  ```bash
+  python -c "from sentinelx.ml import make_dataset; make_dataset().head(50).to_csv('dataset_sample.csv', index=False)"
+  ```
+- **Expected ML results (625 test records):**
+
+| Model | CV ROC-AUC | Test ROC-AUC | Accuracy | F1 | Brier ↓ |
+|---|---|---|---|---|---|
+| Logistic Regression (baseline) | 0.775 ± 0.022 | 0.771 | 0.776 | 0.857 | 0.158 |
+| Gradient Boosting | 0.790 ± 0.021 | 0.787 | 0.773 | 0.853 | 0.154 |
+| **Random Forest (selected)** | **0.801 ± 0.021** | **0.798** | **0.784** | **0.863** | **0.152** |
+
 ## 🏆 Novelty vs RECONGUARD
 1. **Path-level, explainable risk.** Six factors, with a waterfall chart that shows how each score is built.
 2. **Control optimizer.** Closes all 9 lab paths with **6 controls (effort 9)**. Patching by highest CVSS first needs **13 controls (effort 24)**, so effort drops by about 62%.
